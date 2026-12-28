@@ -11,7 +11,11 @@ import com.guille.vistas.Aplicacion;
 public class FabricaAplicacion {
 
     public static Aplicacion crear(ConexionBD.Ambiente ambiente){
-        ConexionBD conexionBD = new ConexionBD(ambiente);
+        return crear(new ConexionBD(ambiente));
+    }
+
+    public static Aplicacion crear(ConexionBD conexionBD){
+        //ConexionBD conexionBD = new ConexionBD(ambiente);
 
         GestorTransacciones gestorTransacciones = new GestorTransacciones(conexionBD);
 
@@ -43,4 +47,5 @@ public class FabricaAplicacion {
 
         return new Aplicacion(controladores);
     }
+
 }

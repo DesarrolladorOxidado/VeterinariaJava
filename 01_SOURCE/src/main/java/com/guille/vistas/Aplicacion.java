@@ -1692,7 +1692,7 @@ public class Aplicacion {
             System.out.println("\n******POR FAVOR, SELECCIONE UNA MASCOTA: ");
 
             for (Mascota mascota : mascotas) {
-                System.out.println(i + " - " + mascota.getNombre() + " - " + mascota.getTipo() + " - " + (mascota.getActivo()?"ACTIVA":"INACTIVA"));
+                System.out.println(i + " - " + mascota.getNombre() + " - " + mascota.getTipo().getDescripcionTipoMascota() + " - " + (mascota.getActivo()?"ACTIVA":"INACTIVA"));
                 i++;
             }
 

@@ -3,12 +3,14 @@ package com.guille.persistencia.dao;
 import com.guille.modelos.TipoDocumento;
 import com.guille.modelos.Veterinario;
 import com.guille.persistencia.ConexionBD;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class VeterinarioDAO extends Dao{
 
     public VeterinarioDAO(ConexionBD conexionBD){

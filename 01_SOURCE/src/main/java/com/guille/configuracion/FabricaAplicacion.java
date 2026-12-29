@@ -7,19 +7,17 @@ import com.guille.persistencia.dao.*;
 import com.guille.servicios.RegistrarConsultaService;
 import com.guille.servicios.RegistroMascotaService;
 import com.guille.vistas.Aplicacion;
+import org.springframework.context.ApplicationContext;
 
 public class FabricaAplicacion {
 
-    public static Aplicacion crear(ConexionBD.Ambiente ambiente){
-        return crear(new ConexionBD(ambiente));
-    }
+    public static Aplicacion crear( ApplicationContext contexto){
 
-    public static Aplicacion crear(ConexionBD conexionBD){
-        //ConexionBD conexionBD = new ConexionBD(ambiente);
+        ConexionBD conexionBD = contexto.getBean(ConexionBD.class);
 
         GestorTransacciones gestorTransacciones = new GestorTransacciones(conexionBD);
 
-        VeterinarioDAO veterinarioDAO = new VeterinarioDAO(conexionBD);
+        VeterinarioDAO veterinarioDAO = contexto.getBean(VeterinarioDAO.class);
         DuenioDAO duenioDAO = new DuenioDAO(conexionBD);
         MascotaDAO mascotaDAO = new MascotaDAO(conexionBD);
         HistoriaClinicaDAO historiaClinicaDAO = new HistoriaClinicaDAO(conexionBD);

@@ -2,6 +2,7 @@ package com.guille.persistencia.dao;
 
 import com.guille.modelos.*;
 import com.guille.persistencia.ConexionBD;
+import org.springframework.stereotype.Repository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -12,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@Repository
 public class HistoriaClinicaDAO extends Dao {
 
     public HistoriaClinicaDAO(ConexionBD conexionBD){

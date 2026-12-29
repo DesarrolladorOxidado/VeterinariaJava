@@ -18,11 +18,11 @@ public class FabricaAplicacion {
         GestorTransacciones gestorTransacciones = new GestorTransacciones(conexionBD);
 
         VeterinarioDAO veterinarioDAO = contexto.getBean(VeterinarioDAO.class);
-        DuenioDAO duenioDAO = new DuenioDAO(conexionBD);
-        MascotaDAO mascotaDAO = new MascotaDAO(conexionBD);
-        HistoriaClinicaDAO historiaClinicaDAO = new HistoriaClinicaDAO(conexionBD);
-        ConsultaDAO consultaDAO = new ConsultaDAO(conexionBD);
-        CatalogosDAO catalogosDAO = new CatalogosDAO(conexionBD);
+        DuenioDAO duenioDAO = contexto.getBean(DuenioDAO.class);
+        MascotaDAO mascotaDAO = contexto.getBean(MascotaDAO.class);
+        HistoriaClinicaDAO historiaClinicaDAO = contexto.getBean(HistoriaClinicaDAO.class);
+        ConsultaDAO consultaDAO = contexto.getBean(ConsultaDAO.class);
+        CatalogosDAO catalogosDAO = contexto.getBean(CatalogosDAO.class);
 
         RegistroMascotaService registroMascotaService = new RegistroMascotaService(mascotaDAO,historiaClinicaDAO,gestorTransacciones);
         RegistrarConsultaService registrarConsultaService = new RegistrarConsultaService(consultaDAO,historiaClinicaDAO,gestorTransacciones);

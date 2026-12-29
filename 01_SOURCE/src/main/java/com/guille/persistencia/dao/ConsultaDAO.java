@@ -3,9 +3,11 @@ package com.guille.persistencia.dao;
 import com.guille.modelos.Consulta;
 import com.guille.modelos.Veterinario;
 import com.guille.persistencia.ConexionBD;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 
+@Repository
 public class ConsultaDAO extends Dao{
 
     public ConsultaDAO(ConexionBD conexionBD){
